@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="insert-into-wallets" author="mustafa">
+        <insert tableName="wallets">
+            <column name="walletUUID" value="7a92f93a-2ad6-48ab-a318-2b66de145152"/>
+            <column name="balance" value="500"/>
+        </insert>
+        <insert tableName="wallets">
+            <column name="walletUUID" value="1102d790-e772-457a-9d36-27347c423752"/>
+            <column name="balance" value="1000"/>
+        </insert>
+        <insert tableName="wallets">
+            <column name="walletUUID" value="ab7f8123-5751-4aed-b686-5a82cd7edad6"/>
+            <column name="balance" value="1500"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,25 @@
+volumes:
+  pg_stats:
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pg_stats:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT_EXTERNAL}:5432"
+  app:
+    restart: always
+    build: .
+    ports:
+      - "${APP_PORT_EXTERNAL}:${SERVER_PORT_INTERNAL}"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: 'jdbc:postgresql://db:5432/${DB_NAME}'
+      JAVA_OPTS: '-Xmx512m'
